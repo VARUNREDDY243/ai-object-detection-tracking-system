@@ -1,0 +1,6 @@
+{
+  "name": "AI Object Detection & Real-Time Tracking System",
+  "description": "Futuristic 3D computer vision laboratory for real-time YOLOv8 object detection, ByteTrack and BoT-SORT multi-object tracking, video analytics, and interactive 3D spatial visualization.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

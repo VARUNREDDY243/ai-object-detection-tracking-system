@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --lab-accent: #06b6d4;
+  --lab-accent-bright: #22d3ee;
+  --lab-accent-secondary: #3b82f6;
+  --lab-accent-tertiary: #8b5cf6;
+  --lab-glow: rgba(6, 182, 212, 0.28);
+  --lab-border: rgba(56, 189, 248, 0.18);
+}
+
+[data-accent="cobalt"] {
+  --lab-accent: #3b82f6;
+  --lab-accent-bright: #60a5fa;
+  --lab-accent-secondary: #06b6d4;
+  --lab-accent-tertiary: #6366f1;
+  --lab-glow: rgba(59, 130, 246, 0.3);
+  --lab-border: rgba(96, 165, 250, 0.22);
+}
+
+[data-accent="violet"] {
+  --lab-accent: #8b5cf6;
+  --lab-accent-bright: #a78bfa;
+  --lab-accent-secondary: #38bdf8;
+  --lab-accent-tertiary: #c084fc;
+  --lab-glow: rgba(139, 92, 246, 0.3);
+  --lab-border: rgba(167, 139, 250, 0.22);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #030712;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Futuristic glass panels (use surface opacity without heavy backdrop-blur directly over active WebGL canvas) */
+.lab-panel {
+  background: linear-gradient(155deg, rgba(10, 20, 42, 0.88) 0%, rgba(5, 11, 24, 0.94) 100%);
+  border: 1px solid var(--lab-border);
+  box-shadow:
+    0 18px 42px -18px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(148, 163, 184, 0.08);
+}
+
+.lab-panel-glass {
+  background: linear-gradient(155deg, rgba(11, 23, 48, 0.76) 0%, rgba(5, 11, 24, 0.86) 100%);
+  border: 1px solid var(--lab-border);
+  box-shadow:
+    0 20px 48px -20px rgba(0, 0, 0, 0.8),
+    0 0 24px -10px var(--lab-glow),
+    inset 0 1px 0 rgba(186, 230, 253, 0.09);
+}
+
+.lab-hud-surface {
+  background: rgba(5, 12, 26, 0.86);
+  border: 1px solid var(--lab-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.lab-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Animated scanner sweep inside 3D holographic video frame */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(1000%);
+    opacity: 0;
+  }
+}
+
+.scanner-beam {
+  animation: scanSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner-beam {
+    animation: none;
+    display: none;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.48);
+}
